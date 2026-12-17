@@ -1,90 +1,116 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#17413f" />
-    <meta name="description" content="ClaimNCO helps veterans prepare for the VA disability claim process with possible conditions, evidence gaps, VA letters, and VSO questions." />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="ClaimNCO" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <title>ClaimNCO - Get your VA claim squared away.</title>
-    <link rel="icon" href="./assets/brand/claimnco-icon-concept.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="stylesheet" href="./styles.css" />
-    <script src="https://unpkg.com/lucide@latest" defer></script>
-    <script src="./app.js" defer></script>
-  </head>
-  <body>
-    <main class="shell" aria-label="ClaimNCO prototype">
-      <section class="phone" aria-live="polite">
-        <header class="topbar">
-          <button class="icon-button" id="backButton" type="button" aria-label="Back">
-            <i data-lucide="arrow-left"></i>
-          </button>
-          <div class="topbar-title">
-            <p class="eyebrow" id="stepLabel">Prototype</p>
-            <h1 id="screenTitle">ClaimNCO</h1>
-          </div>
-          <div class="topbar-actions">
-            <button class="ask-nco-access" id="askNcoButton" type="button" aria-label="Ask NCO" title="Ask NCO">
-              <i data-lucide="message-circle-question"></i>
-              <span>Ask NCO</span>
-            </button>
-            <button class="icon-button" id="resourcesButton" type="button" aria-label="Official VA resources">
-              <i data-lucide="book-open"></i>
-            </button>
-          </div>
-        </header>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#10283a">
+  <title>ClaimNCO | Appointment prep</title>
+  <meta name="description" content="Try ClaimNCO with fictional details. Organize notes, evidence and questions for a VSO appointment. Independent prototype. Nothing is filed.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ClaimNCO">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" type="image/png" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest?v=23">
+  <link rel="stylesheet" href="./styles.css?v=23">
+  <script src="./app.js?v=23" defer></script>
+  <script>
+    if (location.protocol !== 'file:' && 'serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js', {scope:'./', updateViaCache:'none'})
+          .catch(() => console.warn('Offline mode unavailable. Continue online.'));
+      });
+    }
+  </script>
+</head><body>
+<div id="workspace">
+  <a class="skip" href="#screen">Skip to content</a>
+  <header><div class="mast width">
+    <button class="brand" data-screen-jump="0" aria-label="ClaimNCO home"><svg class="brandmark" width="44" height="44" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 
-        <div class="progress-shell" aria-hidden="true">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
 
-        <section class="screen" id="screen"></section>
-      </section>
+  <rect class="brandmark" width="44" height="44" rx="224" fill="#0B172A"/>
+  <circle cx="512" cy="512" r="392" fill="#10233F" stroke="#223B5F" stroke-width="10"/>
 
-      <aside class="companion-panel" aria-label="Prototype notes">
-        <p class="eyebrow">Prototype scope</p>
-        <h2>VSO prep packet MVP</h2>
-        <p>
-          This click-through uses sample data only. It is the claim-prep and VSO-readiness layer:
-          possible conditions, evidence gaps, VA letters, and VSO questions. It does not identify
-          benefits, submit claims, store documents, or replace accredited help.
-        </p>
-        <div class="mini-map" id="miniMap"></div>
-      </aside>
-    </main>
+  <!-- First Sergeant structure: three chevrons up top -->
+  <g stroke="#C9A45C" stroke-width="58" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M266 282 L512 150 L758 282"/>
+    <path d="M286 386 L512 264 L738 386"/>
+    <path d="M306 490 L512 378 L718 490"/>
+  </g>
 
+  <!-- First Sergeant structure: three rockers below -->
+  <g stroke="#C9A45C" stroke-width="58" stroke-linecap="square" fill="none">
+    <path d="M300 610 Q512 742 724 610"/>
+    <path d="M282 706 Q512 846 742 706"/>
+    <path d="M264 802 Q512 946 760 802"/>
+  </g>
+
+  <!-- Center diamond -->
+  <path d="M512 421 L626 535 L512 649 L398 535 Z" fill="#0B172A" stroke="#E8D7AF" stroke-width="18"/>
+
+  <!-- Checklist document inside the diamond -->
+  <g transform="translate(457 457)">
+    <rect x="0" y="0" width="110" height="142" rx="13" fill="#F5F0E6"/>
+    <path d="M78 0 L110 32 L85 32 C81.134 32 78 28.866 78 25 Z" fill="#DDD0B4"/>
+    <path d="M24 43 L35 54 L56 30" stroke="#2F5D50" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="64" y="39" width="26" height="8" rx="4" fill="#2F5D50" opacity="0.72"/>
+    <path d="M24 91 L35 102 L56 78" stroke="#2F5D50" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="64" y="87" width="26" height="8" rx="4" fill="#2F5D50" opacity="0.72"/>
+  </g>
+</svg>
+<span>Claim<b>NCO</b></span></button>
+    <nav id="miniMap" aria-label="Main"></nav>
+    <div class="utilities">
+      <button id="askNcoButton"><i data-draw="help"></i>Ask NCO</button>
+      <button id="packetButton" data-screen-jump="7"><i data-draw="file-text"></i><span>My packet</span></button>
+    </div>
+  </div></header>
+  <div class="strip"><div class="width">
+    <span><i data-draw="lock"></i><span><b>Fictional details only.</b> Reload clears entries.</span></span>
+    <button id="resourcesButton"><i data-draw="book-open"></i>VA links</button>
+  </div></div>
+  <main class="width" id="main">
+    <div class="trail"><button id="backButton"><i data-draw="arrow-left"></i>Back</button><span class="divider">/</span><h1 id="screenTitle"></h1></div>
+    <div class="desk"><section id="screen" tabindex="-1" aria-labelledby="screenTitle"></section><aside id="binder" aria-label="Your preparation"></aside></div>
+  </main>
+  <footer class="width"><span>Independent prototype · Not VA. Nothing is filed or sent.</span><button data-open-reviewer-guide>Reviewer guide <i data-draw="chevron-right"></i></button></footer>
+</div>
     <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
-    <aside class="resource-drawer" id="resourceDrawer" aria-label="Official VA resources" aria-hidden="true">
+    <aside class="resource-drawer" role="dialog" aria-modal="true" inert id="resourceDrawer" aria-label="Official VA resources" aria-hidden="true">
       <div class="drawer-header">
         <div>
           <p class="eyebrow">Official links</p>
           <h2>VA Resources</h2>
         </div>
         <button class="icon-button" id="closeResourcesButton" type="button" aria-label="Close resources">
-          <i data-lucide="x"></i>
+          <span aria-hidden="true">×</span>
         </button>
       </div>
       <div class="resource-list" id="resourceList"></div>
-      <p class="source-note">Source list last checked: May 23, 2026.</p>
+      <p class="source-note">Guidance and links checked December 16, 2026. Check VA for changes and your notice for deadlines.</p>
     </aside>
 
     <div class="assistant-backdrop" id="askNcoBackdrop" hidden></div>
-    <aside class="ask-nco-panel" id="askNcoPanel" aria-label="Ask NCO guided assistant" aria-hidden="true">
+    <aside class="ask-nco-panel" role="dialog" aria-modal="true" inert id="askNcoPanel" aria-label="Ask NCO guided assistant" aria-hidden="true">
       <div class="assistant-handle" aria-hidden="true"></div>
       <div class="assistant-header">
         <div>
-          <p class="eyebrow">Guided help</p>
+          <p class="eyebrow">Prepared answers</p>
           <h2>Ask NCO</h2>
         </div>
         <button class="icon-button" id="closeAskNcoButton" type="button" aria-label="Close Ask NCO">
-          <i data-lucide="x"></i>
+          <span aria-hidden="true">×</span>
         </button>
       </div>
       <div class="assistant-content" id="askNcoContent"></div>
     </aside>
-  </body>
+  <dialog id="removeDialog" aria-labelledby="removeHeading" aria-describedby="removeNote">
+    <form method="dialog">
+      <h2 id="removeHeading">Remove this entry?</h2><p id="removeNote"></p>
+      <div class="actions"><button class="button secondary" value="keep" autofocus>Keep entry</button><button class="button ghost danger-action" value="remove" data-confirm-remove>Remove</button></div>
+    </form>
+  </dialog>
+  <dialog id="discardDialog" aria-labelledby="discardHeading"><form method="dialog">
+      <h2 id="discardHeading">Leave this draft?</h2><p>These edits aren’t in your packet yet. Keep editing to add them, or discard just these changes.</p>
+      <div class="actions"><button class="button primary" value="keep" autofocus>Keep editing</button><button class="button ghost danger-action" value="discard" data-discard>Discard changes</button></div>
+    </form></dialog></body>
 </html>

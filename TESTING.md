@@ -1,184 +1,33 @@
-# ClaimNCO Prototype Testing Guide
+# ClaimNCO prototype testing guide
 
-Brand line:
+Use fictional information only. Do not use real records, sign in, file anything, call a number, send documents or contact an organization as part of a test. The app is for appointment preparation, not deciding what to claim.
 
-> Get your VA claim squared away.
+## Five-minute phone walkthrough
 
-Use fake/sample information only. Do not enter SSNs, claim numbers, banking information, full medical records, or private identifiers.
+1. Open [ClaimNCO](https://daypdx.github.io/claimnco-prototype/). Find **My packet** before entering anything. Check that it contains no invented cases or answers. Go back.
+2. Choose **Guide me through it** and select the gathering stage. Review the optional basics, then add a fictional concern and one question per line. Look up an answer in **Ask NCO** midway, close the panel, and check that the draft remains. Save the condition.
+3. In **Evidence**, mark one topic “Have it” and one “Not sure”. Leave another untouched. Add a fictional record name and support tags. Record a test-only private note and item location. No file should be requested.
+4. Continue to **Questions**. Check that your words appear before suggested prompts. Correct one question, edit the record and test removing and undoing an item. Another issue should not change.
+5. Open **VSO help**. Find the official search and verification options without following the links. Type a fictional location, select an organization, then clear the area. These are packet notes, not a live search or appointment.
+6. Open **My packet**. Check that the corrected question appears once and the cleared area, private evidence notes and item location do not appear. Copy, Download and Print should be visible before scrolling. Use only synthetic content in exports. A browser can deny clipboard access; the text must stay visible.
+7. Confirm **Clear this session** twice and verify a blank start. Confirm a reload clears the page. Removing session entries does not erase downloads, printouts or copies.
 
-ClaimNCO is a claim-prep and VSO-readiness prototype. It does not submit claims, store documents, identify benefits, make entitlement decisions, recommend what to claim, estimate VA percentages, or replace VA.gov or accredited help.
+## Review questions
 
-## VSO-Packet Test Script
+- Can a person start with a letter, decision or exam rather than a form? Can they tell the difference between a pending request and review of a decision?
+- Would a representative know what came from the user, what remains open and what was suggested? Would this save time at intake or create work?
+- Can the user tell which entries are in the packet, what persists, and whether anything was sent? Test the reviewer guide in the footer.
 
-Use this script with a veteran, VSO, or reviewer.
+## Content regression checks
 
-1. Open the prototype.
-2. Click `Build my VSO prep packet`.
-3. Optionally open the reviewer guide and copy the feedback questions.
-4. Review the `Already have possible conditions?` handoff card.
-5. Add one fake condition.
-6. Mark one evidence area as `Have it`.
-7. Mark one evidence area as `Not sure` or `Need it`.
-8. Add one question for VSO.
-9. Add one fake evidence item and tag what it supports.
-10. Generate the VSO prep summary.
-11. Answer: Would this make a VSO appointment easier?
+With a recent Node runtime, Chrome and Playwright available to Node, run `node --test --test-concurrency=1 tests/*.test.cjs` from the repository root. The checks use isolated browsers and fictional data, intercept clipboard and print payloads and do not submit claims. Run with `ONE` unset to target this source tree. The optional `ONE` switch is for a separate standalone review build.
 
-## Quick Self-Test
+- Check all six stages. An unsure or blank answer is not “No.” A pending claim needs notice checks, not an automatic prompt to begin another claim. A decision needs issue-specific questions. Correct a stage through the packet and go Back twice; do not restore stale advice.
+- Browse the 18 prepared menu topics. Two secondary records (`more-evidence` and `pfn`) are not separate menu entries. Verify keyboard focus, panel dismissal, filter restoration and explicit draft discard.
+- Check official guidance independently when it changes, including verified starts, missed exams, notice dates, review options and evidence windows, exceptions and Court rules. An HTTP response is not proof that a source supports a statement. Do not calculate personal deadlines.
+- Enter more than five questions, compare all export paths and check the last question. Save and clear an area, then refill without confirming. Confirmation, preview and exported text must agree.
+- Check layouts at 320 × 568, 390 × 844 and desktop sizes. Test real phones, keyboard navigation and assistive technology separately; emulation is not certification.
 
-Goal: Confirm the main flow works from start to finish.
+## Offline upgrades
 
-1. Open `http://localhost:8080` after running the local server.
-2. Click `Build my VSO prep packet`.
-3. Continue through `Stage` and `Basics`.
-4. On `Conditions`, confirm the handoff card says possible conditions can come from a VSO, VA letter, medical records, symptoms, or another checklist.
-5. Test every handoff-card action:
-   - `Add possible condition` opens the condition form.
-   - `Prepare VSO questions` navigates to the VSO prep dashboard.
-   - `Find accredited help` navigates to VSO Help.
-   - `I already have notes` opens Ask NCO with the possible-conditions card.
-6. Add or edit a condition.
-   - Confirm the card shows current symptoms/diagnosis.
-   - Confirm it shows service event/exposure/aggravation.
-   - Confirm it shows possible connection and work/life impact.
-   - Confirm it shows evidence status and VSO questions.
-7. Open the evidence checklist.
-8. Change at least one evidence status.
-   - Confirm a visible message says the evidence status was saved.
-9. Add one evidence item.
-   - Confirm support tags are available.
-   - Confirm helper copy says evidence matters because of what it helps prove.
-   - Confirm no upload/storage claim is introduced.
-10. Continue to the VSO prep dashboard.
-   - Confirm labels use `Looks organized`, `Mostly organized`, `Missing important evidence`, or `Ask VSO before filing`.
-   - Confirm it does not show outcome language, ratings, or what to claim.
-   - Confirm document gaps are grouped by condition so newly added conditions are visible.
-11. Open VSO Help.
-12. Save a fake ZIP/city.
-    - Confirm the `What will go into the summary` panel shows the saved search area.
-13. Select one VSO option with `Use in summary`.
-   - Confirm the selected card is visually highlighted and the button says `Selected for summary`.
-14. Generate the VSO prep summary.
-    - Also test typing a ZIP/city and tapping Generate without the save button; the typed search area should still appear in the summary.
-15. Confirm the summary includes:
-    - stage,
-    - Intent to File status,
-    - VA.gov access/sign-in status,
-    - VSO search area or selected option,
-    - conditions to discuss,
-    - evidence the veteran has,
-    - evidence missing / not sure,
-    - documents to gather,
-    - questions for VSO,
-    - safety reminder.
-16. Copy the summary and confirm visible feedback appears.
-17. Open the reviewer guide from the summary and confirm it opens feedback mode.
-18. Download the text summary and confirm a `.txt` file is created.
-19. Click `Start a new fake test`.
-    - Confirm the first tap only arms the reset.
-    - Confirm the second tap resets the prototype to the welcome screen with sample data.
-
-## Reviewer Guide Self-Test
-
-Use this before sending the prototype to a VSO, veteran, or helper.
-
-1. Open the prototype.
-2. Open `For reviewers`, then click `VSO reviewer guide`.
-3. Confirm it explains what is being tested.
-4. Click `Copy feedback questions`.
-5. Confirm a visible feedback message appears.
-6. Click `Start reviewer walk-through`.
-7. Confirm the app returns to the Welcome screen.
-8. Reopen the guide and click `Jump to sample summary`.
-9. Confirm the app opens the VSO Summary screen.
-10. Click back and confirm the guide can be exited.
-
-## Ask NCO Self-Test
-
-Use this to confirm the guided assistant stays helpful without becoming open-ended advice.
-
-1. Open `Ask NCO`.
-2. Confirm the panel opens and closes from the header.
-3. Select `I don't know what to claim`.
-4. Confirm the answer says ClaimNCO does not decide what to claim and routes to a VSO or complementary resource.
-5. Select `I already have possible conditions`.
-6. Confirm the answer says those tools may identify possibilities and ClaimNCO organizes next steps.
-7. Confirm it does not tell the user what to claim.
-8. Test these scenarios:
-   - `I need an increase`
-   - `I already submitted`
-   - `A condition was denied`
-   - `I never went to sick call`
-   - `I can't sign in to VA.gov / Login.gov / ID.me`
-   - `I got a VA letter`
-   - `I missed a C&P exam`
-   - `I got 0%`
-   - `My issue was deferred`
-9. Confirm every answer includes:
-   - plain answer,
-   - why it matters,
-   - next safe step,
-   - things to check,
-   - question to ask a VSO,
-   - official source or routing note.
-
-## Success Criteria
-
-The prototype is working if a tester can:
-
-- understand that ClaimNCO builds a VSO-prep packet,
-- understand that possible conditions can come from a VSO, VA letter, medical records, symptoms, or another checklist,
-- understand that ClaimNCO is not VA, legal guidance, medical guidance, or a representative,
-- add 1-3 possible conditions,
-- identify at least one evidence gap,
-- add at least one evidence item with support tags,
-- generate a useful VSO prep summary,
-- explain what they would ask a VSO next,
-- complete the flow without entering sensitive identifiers.
-
-## Manual QA
-
-Run locally:
-
-```bash
-cd /Users/zd/projects/claimnco-prototype
-python3 -m http.server 8080
-```
-
-Open:
-
-```text
-http://localhost:8080
-```
-
-Check:
-
-- Browser console has no errors.
-- Main flow works on desktop width.
-- Main flow works around phone width.
-- Ask NCO opens/closes from every screen.
-- Ask NCO has safe cards for not sure what to claim, possible conditions, increase prep, already filed, and denied/decision letter.
-- Reviewer guide opens, copies feedback questions, starts a walk-through, and jumps to the sample summary.
-- Primary action buttons stay visible near the bottom of the phone frame.
-- Save feedback appears as a visible toast and an inline saved banner.
-- Add condition works.
-- Add evidence item works.
-- Readiness dashboard updates.
-- VSO summary copies or shows fallback copy guidance.
-- VSO summary downloads as a plain text file.
-- `Start a new fake test` requires a second confirmation tap before reset.
-- External official links open.
-- No sensitive upload/storage claim appears.
-
-## Known Prototype Limits
-
-- No account system.
-- No backend.
-- No database.
-- No VA integration.
-- No real local VSO database.
-- No document upload.
-- No saved data after refresh.
-- No benefit identification.
-- No rating calculation.
-- No automated filing.
+The Pages test uses a loopback server at the project subpath. To test migration, set `CLAIMNCO_OLD` to a trusted local copy of the previous v21 or v22 site and run `node --test tests/pages.test.cjs`. It seeds an unrelated cache with real old files at overlapping URLs, upgrades, and checks the current files and a blank session offline. Keep the service-worker cache version, HTML asset query strings and Pages test expectations together when changing a release. Never store case entries in the worker cache.

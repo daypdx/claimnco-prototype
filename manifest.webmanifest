@@ -1,14 +1,17 @@
 {
   "name": "ClaimNCO",
   "short_name": "ClaimNCO",
-  "description": "Get your VA claim squared away.",
+  "description": "Prepare notes and questions for a VSO meeting. Try the prototype with fictional details only.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f4f3ee",
-  "theme_color": "#17413f",
-  "categories": ["productivity", "utilities", "health"],
+  "background_color": "#f7f8f5",
+  "theme_color": "#10283a",
+  "categories": [
+    "productivity",
+    "utilities",
+    "health"
+  ],
   "icons": [
     {
       "src": "./assets/icons/icon-192.png",
